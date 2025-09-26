@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スライドショー</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: white;
+      font-family: 'Arial', sans-serif;
+      background-size: cover;  
+      
+    }
+.header{
+    color: black;
+    text-align: left;
+    margin: 0;
+    margin-bottom: 60px;
+    padding: 4px 20px;
+    background-color: rgb(221, 226, 227);
+    text-decoration: none;
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+  }
+.header:hover{
+  color: gray;
+ 
+    
+}
+    .container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .band {
+      position: absolute;
+      top: 40%;
+      width: 100%;
+      height: 21%;
+      background-color: rgb(25, 24, 24);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .band h1 {
+      color: white;
+      font-size: 2.5rem;
+      font-weight: normal;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .image {
+      position: absolute;
+      height: auto;
+      object-fit: cover;
+      z-index: 2;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .top-left {
+      top: 12%;
+      left: 28%;
+      width: 280px;
+    }
+
+    .top-right {
+      top: 25%;
+      right: 22%;
+      width: 120px;
+    }
+
+    .bottom-left {
+      bottom: 10%;
+      left: 8%;
+      width: 380px;
+    }
+
+    .bottom-right {
+      bottom: 15%;
+      right: 13%;
+      width: 250px;
+    }
+    .image.enlarged {
+  transform: scale(2.2); /* クリック時の拡大率 */
+  z-index: 999; /* 前面に出す */
+}
+
+
+.image {
+  transition: transform 0.5s ease;
+  /* 他のスタイルはそのまま */
+}
+
+/* ホバーした時に拡大し、4秒間そのまま維持して元に戻るアニメーション */
+.image:hover {
+  animation: enlargeStay 4s forwards;
+}
+.image {
+  transition: transform 0.5s ease;
+  position: absolute; /* ここは変えずに */
+  z-index: 2; /* 通常時の重なり順 */
+  transform-origin: center center; /* 拡大の中心を中央に */
+}
+
+/* ホバー時の拡大とz-indexアップ */
+.image:hover {
+  animation: enlargeStay 4s forwards;
+  z-index: 9999; /* 拡大中は最前面に */
+}
+/* 既存の .image:hover のアニメーションはそのまま */
+.image:hover {
+  animation: enlargeStay 4s forwards;
+  z-index: 9999;
+}
+
+/* bottom-left画像だけ別のhover効果 */
+.bottom-left:hover {
+  animation: none;
+  transform: scale(1.5);
+  z-index: 9999;
+  transition: transform 0.3s ease;
+}
+/* モーダルのスタイル */
+.modal {
+  display: none; /* 初期は非表示 */
+  position: fixed;
+  z-index: 10000; /* 一番上 */
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+/* モーダルがflexで中央配置されるように */
+.modal.show {
+  display: flex;
+}
+
+/* 拡大画像 */
+.modal-content {
+  max-width: 90vw;
+  max-height: 90vh;
+  
+}
+
+/* 閉じるボタン */
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  z-index: 10001;
+}
+
+
+@keyframes enlargeStay {
+  0% {
+    transform: scale(1) translateY(0);
+    box-shadow: none;
+  }
+  100% {
+    transform: scale(2.0);
+    
+  }
+}
+.modal-content {
+  max-width: 90vw;
+  max-height: 90vh;
+
+  opacity: 0;               /* 初期は透明 */
+  transition: opacity 1.5s ease; /* 1.5秒かけてフェードイン */
+  
+}
+
+    /* スマホサイズ対応 */
+    /* スマホサイズでホバーアニメーションを無効化 */
+@media (max-width: 768px) {
+  .image:hover,
+  .top-right:hover,
+  .bottom-left:hover {
+    animation: none !important;
+    transform: none !important;
+    z-index: 2 !important;
+  }
+}
+
+    @media (max-width: 768px) {
+      .top-left {
+        top: 10%;
+        left: 10%;
+        width: 180px;
+      }
+
+      .top-right {
+        top: 25%;
+        right: 5%;
+        width: 80px;
+      }
+
+      .bottom-left {
+        bottom: 10%;
+        left: 5%;
+        width: 250px;
+      }
+
+      .bottom-right {
+        bottom: 15%;
+        right: 5%;
+        width: 180px;
+      }
+
+      .band h1 {
+        font-size: 1.8rem;
+      }
+    }
+    /* top-right画像専用のホバーアニメーション */
+.top-right:hover {
+  animation: enlargeStayTopRight 4s forwards;
+  z-index: 9999;
+}
+
+@keyframes enlargeStayTopRight {
+  0% {
+    transform: scale(1) translateY(0);
+    box-shadow: none;
+  }
+  
+ 
+  100% {
+    transform: scale(5.0);
+  }
+}
+/* アニメーションの定義 */
+@keyframes slowRise {
+  0% {
+    transform: scale(1) translateY(0);
+    box-shadow: none;
+  }
+  100% {
+    transform: scale(1.8) 
+    
+  }
+}
+
+/* bottom-leftのホバーにアニメーション適用 */
+.bottom-left:hover {
+  animation: slowRise 2s forwards; /* 2秒かけて変化し、そのまま維持 */
+  z-index: 9999;
+}
+
+
+  </style>
+</head>
+<body>
+    <div>
+        <a href="art.html"><h1 class="header">Product Mode</h1></a>
+    </div>
+  <div class="container">
+    <div class="band">
+      <h1>from space</h1>
+    </div>
+    <img src="broun.jpg" alt="Top Left" class="image top-left">
+    <img src="musium.jpg" alt="Top Right" class="image top-right">
+    <img src="blue2.jpg" alt="Bottom Left" class="image bottom-left">
+    <img src="tree.jpg" alt="Bottom Right" class="image bottom-right">
+ 
+  </div>
+  <!-- モーダル用のオーバーレイ -->
+<div id="modal" class="modal">
+  <span id="modal-close" class="modal-close">&times;</span>
+  <img id="modal-img" src="" alt="拡大画像" class="modal-content">
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalClose = document.getElementById('modal-close');
+
+    // 全ての拡大対象画像にクリックイベントを設定
+    document.querySelectorAll('.image').forEach(img => {
+      img.addEventListener('click', () => {
+        modal.classList.add('show');
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+      });
+    });
+
+    // 閉じるボタン押下でモーダル非表示
+    modalClose.addEventListener('click', () => {
+      modal.classList.remove('show');
+      modalImg.src = '';
+      modalImg.alt = '';
+    });
+
+    // モーダル背景クリックでも閉じる（画像以外の部分）
+    modal.addEventListener('click', e => {
+      if (e.target === modal) {
+        modal.classList.remove('show');
+        modalImg.src = '';
+        modalImg.alt = '';
+      }
+    });
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modal-img');
+  const modalClose = document.getElementById('modal-close');
+
+  document.querySelectorAll('.image').forEach(img => {
+    img.addEventListener('click', () => {
+      modal.classList.add('show');
+      modalImg.style.opacity = 0;  // 透明にセットしてから画像差し替え
+      modalImg.src = img.src;
+      modalImg.alt = img.alt;
+
+      // 少し遅らせてopacityを1に（フェードイン開始）
+      setTimeout(() => {
+        modalImg.style.opacity = 1;
+      }, 50);
+    });
+  });
+
+  function closeModal() {
+    modal.classList.remove('show');
+    modalImg.style.opacity = 0;
+    modalImg.src = '';
+    modalImg.alt = '';
+  }
+
+  modalClose.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', e => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+});
+
+</script>
+
+
+</body>
+</html>
+
+  

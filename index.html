@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スライドショー</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a href="art.html"><p>Enter</p></a>
+ </div>
+
+  <div class="slider">
+    <div class="slides">
+      <!-- ...existing code... -->
+    </div>
+    <!-- ナビゲーションボタン -->
+    <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="next" onclick="moveSlide(1)">&#10095;</button>
+  </div>
+
+ 
+ 
+
+    
+
+  <div class="slider">
+    <div class="slides">
+      <!-- スライド1 -->
+      <div class="slide">
+        <img src="30.jpg" alt="Squidge, Maison Margiela, 2018"class=visual>
+      </div>
+      <div class="slide">
+        <img src="110st newyork.jpg" alt="Squidge, Maison Margiela, 2018">
+    </div>
+      <div class="slide">
+        <img src="New York 6.jpg" alt="Squidge, Maison Margiela, 2018">
+    </div>
+    <div class="slide">
+        <img src="4.jpg" alt="Squidge, Maison Margiela, 2018">
+    </div>
+       <!-- <div class="slide">
+        <img src="他の画像2.jpg" alt="説明2"?>
+      <!-- スライド2（追加したい場合） -->
+      <!-- <div class="slide">
+        <img src="他の画像2.jpg" alt="説明2"?>
+      </div> -->
+    </div>
+
+    <!-- ナビゲーションボタン -->
+    <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="next" onclick="moveSlide(1)">&#10095;</button>
+  </div>
+   
+   
+
+  <script src="script.js">
+    
+  </script>
+</body>
+</html>
+<style>
+ body{overflow-x: hidden;
+  margin: 0;
+  padding: 0
+  background-size: cover;      /* 画面に合わせてリサイズ */
+  background-position: center; /* 中央寄せ */
+  background-repeat: no-repeat; /* 繰り返しなし */
+   overflow-y: hidden;  /* 上下スクロール禁止 */
+  overflow-x: hidden;
+} 
+  p,a{
+   background-color: rgb(14, 14, 14);
+   color: white;
+   width:40px;
+   padding: 6px;
+   margin: 19px;
+  }
+  p,a:hover{
+    color: aliceblue;
+  }
+</style>
+
